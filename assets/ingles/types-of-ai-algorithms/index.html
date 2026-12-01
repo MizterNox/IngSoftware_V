@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Types of AI Algorithms</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            slateGlass: 'rgba(15, 23, 42, 0.85)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #070B14;
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Ambient Studio Glow */
+    .studio-bg {
+      background-color: #070B14;
+      background-image:
+        radial-gradient(ellipse 75% 50% at 50% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 88% 95%, rgba(167, 139, 250, 0.12), transparent 55%),
+        radial-gradient(ellipse 45% 40% at 10% 85%, rgba(52, 211, 153, 0.08), transparent 55%);
+    }
+
+    /* Glass Slate Card */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Slide Fade + Lift Transition */
+    .slide-enter {
+      animation: keynoteIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes keynoteIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* English Tech Tag */
+    .tech-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Interactive Decision Tree Hover */
+    .dt-branch {
+      cursor: pointer;
+    }
+    .dt-branch .dt-line {
+      transition: stroke 0.25s ease, stroke-width 0.25s ease;
+    }
+    .dt-branch .dt-node {
+      transition: stroke 0.25s ease, filter 0.25s ease;
+    }
+    .dt-branch:hover .dt-line,
+    .dt-branch.active-branch .dt-line {
+      stroke: #38BDF8;
+      stroke-width: 3.5;
+    }
+    .dt-branch:hover .dt-node,
+    .dt-branch.active-branch .dt-node {
+      stroke: #34D399;
+      stroke-width: 2.5;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+    }
+
+    /* KNN Smooth Circle Radius */
+    #knn-circle {
+      transition: r 0.45s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease, fill 0.3s ease;
+    }
+  </style>
+</head>
+
+<body class="studio-bg min-h-screen lg:h-screen lg:overflow-hidden flex flex-col antialiased selection:bg-sky-400/30 selection:text-sky-200">
+
+  <!-- TOP MINIMAL PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-white/5 z-50">
+    <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-violet-400 to-emerald-400 transition-all duration-500 ease-out" style="width: 25%"></div>
+  </div>
+
+  <!-- MAIN PRESENTATION VIEWPORT -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-8 pb-24 flex flex-col justify-center">
+
+    <!-- ================================================================= -->
+    <!-- SLIDE 1 — PART 01 · FUNDAMENTOS                                   -->
+    <!-- ================================================================= -->
+    <section id="slide-1" class="slide-view slide-enter flex flex-col justify-between gap-6 h-full max-h-[820px]">
+      <!-- Header -->
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-400/10 border border-sky-400/30 text-sky-400 font-mono text-base font-semibold tracking-wide">
+          PART 01 &middot; FUNDAMENTOS
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          Types of AI Algorithms
+        </h1>
+      </div>
+
+      <!-- 3 Clean Horizontal Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Card 1: Artificial Intelligence -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center">
+            <svg class="w-8 h-8 text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="16" cy="16" r="4" fill="rgba(56,189,248,0.25)"/>
+              <circle cx="6" cy="8" r="2.5"/>
+              <circle cx="26" cy="8" r="2.5"/>
+              <circle cx="6" cy="24" r="2.5"/>
+              <circle cx="26" cy="24" r="2.5"/>
+              <path d="M8.5 9.8L12.8 13.4M23.5 9.8L19.2 13.4M8.5 22.2L12.8 18.6M23.5 22.2L19.2 18.6"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-white mb-2">Artificial Intelligence</h2>
+            <p class="text-xl text-slate-300 leading-snug">
+              Máquinas que piensan y deciden como humanos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2: Machine Learning -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-violet-400/10 border border-violet-400/25 flex items-center justify-center">
+            <svg class="w-8 h-8 text-violet-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="6" width="8" height="20" rx="2"/>
+              <rect x="20" y="6" width="8" height="20" rx="2"/>
+              <path d="M12 12h8M12 20h8M16 9l3 3-3 3"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-white mb-2">Machine Learning</h2>
+            <p class="text-xl text-slate-300 leading-snug">
+              Aprende de datos (<span class="font-mono text-violet-300">Inputs + Outputs</span>) sin reglas fijas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3: Classification -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-400/10 border border-emerald-400/25 flex items-center justify-center">
+            <svg class="w-8 h-8 text-emerald-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="16" y1="4" x2="16" y2="28" stroke-dasharray="3 3"/>
+              <circle cx="8" cy="11" r="3" fill="currentColor"/>
+              <circle cx="9" cy="21" r="3" fill="currentColor"/>
+              <rect x="21" y="8" width="6" height="6" rx="1.5" fill="currentColor"/>
+              <rect x="21" y="18" width="6" height="6" rx="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-white mb-2">Classification</h2>
+            <p class="text-xl text-slate-300 leading-snug">
+              Predice categorías fijas (<span class="font-mono text-emerald-300">Supervised Learning</span>).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Visual Comparison Panel: Regression vs Classification -->
+      <div class="glass-card rounded-3xl p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <!-- Regression -->
+          <div class="flex items-center gap-6 p-4 rounded-2xl bg-slate-950/60 border border-white/5">
+            <svg viewBox="0 0 180 110" class="w-40 h-24 shrink-0" role="img" aria-label="Regression Continuous Line">
+              <line x1="20" y1="92" x2="165" y2="92" stroke="#475569" stroke-width="2"/>
+              <line x1="20" y1="92" x2="20" y2="12" stroke="#475569" stroke-width="2"/>
+              <path d="M 28 80 Q 75 62, 105 44 T 158 18" fill="none" stroke="#A78BFA" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="48" cy="70" r="4.5" fill="#C4B5FD"/>
+              <circle cx="95" cy="48" r="4.5" fill="#C4B5FD"/>
+              <circle cx="142" cy="24" r="4.5" fill="#C4B5FD"/>
+            </svg>
+            <div>
+              <span class="font-mono text-base font-bold uppercase text-violet-400">Regression</span>
+              <h3 class="text-2xl font-extrabold text-white mt-0.5">Número continuo</h3>
+              <p class="text-lg text-slate-400 font-mono mt-1">Ej: 28&deg;C</p>
+            </div>
+          </div>
+
+          <!-- Classification -->
+          <div class="flex items-center gap-6 p-4 rounded-2xl bg-sky-400/10 border border-sky-400/30">
+            <svg viewBox="0 0 180 110" class="w-40 h-24 shrink-0" role="img" aria-label="Classification Distinct Groups">
+              <line x1="90" y1="10" x2="90" y2="100" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <circle cx="38" cy="34" r="7" fill="#38BDF8"/>
+              <circle cx="58" cy="64" r="7" fill="#38BDF8"/>
+              <circle cx="32" cy="80" r="7" fill="#38BDF8"/>
+              <rect x="116" y="24" width="14" height="14" rx="3" fill="#34D399"/>
+              <rect x="142" y="54" width="14" height="14" rx="3" fill="#34D399"/>
+              <rect x="114" y="74" width="14" height="14" rx="3" fill="#34D399"/>
+            </svg>
+            <div>
+              <span class="font-mono text-base font-bold uppercase text-sky-400">Classification</span>
+              <h3 class="text-2xl font-extrabold text-white mt-0.5">Categoría fija</h3>
+              <p class="text-lg text-emerald-300 font-mono mt-1">Ej: Hot vs Cold</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SLIDE 2 — PART 02 · LOS 6 ALGORITMOS (INTERACTIVE SPOTLIGHT)      -->
+    <!-- ================================================================= -->
+    <section id="slide-2" class="slide-view hidden slide-enter flex flex-col justify-between gap-6 h-full max-h-[820px]">
+      <!-- Header -->
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-400/10 border border-violet-400/30 text-violet-400 font-mono text-base font-semibold tracking-wide">
+          PART 02 &middot; LOS 6 ALGORITMOS
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Classification Algorithms
+        </h1>
+      </div>
+
+      <!-- 2-Column Spotlight Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 min-h-0">
+
+        <!-- Left Column: 6 Large Tabs -->
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 content-between">
+          <button onclick="selectAlgo('nb')" id="tab-nb" class="algo-tab flex items-center gap-4 px-5 py-3.5 rounded-2xl border text-left transition-all cursor-pointer">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+            <span class="text-lg font-bold truncate">Naive Bayes</span>
+          </button>
+
+          <button onclick="selectAlgo('dt')" id="tab-dt" class="algo-tab flex items-center gap-4 px-5 py-3.5 rounded-2xl border text-left transition-all cursor-pointer">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M12 7.5V12m0 0l-6 4.5M12 12l6 4.5"/></svg>
+            <span class="text-lg font-bold truncate">Decision Tree</span>
+          </button>
+
+          <button onclick="selectAlgo('rf')" id="tab-rf" class="algo-tab flex items-center gap-4 px-5 py-3.5 rounded-2xl border text-left transition-all cursor-pointer">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 19V9l-4 6h8l-4-6M17 19V7l-4 7h8l-4-7"/></svg>
+            <span class="text-lg font-bold truncate">Random Forest</span>
+          </button>
+
+          <button onclick="selectAlgo('lr')" id="tab-lr" class="algo-tab flex items-center gap-4 px-5 py-3.5 rounded-2xl border text-left transition-all cursor-pointer">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19c6 0 7-14 18-14"/><line x1="3" y1="12" x2="21" y2="12" stroke-dasharray="3 3"/></svg>
+            <span class="text-lg font-bold truncate">Logistic Regression</span>
+          </button>
+
+          <button onclick="selectAlgo('svm')" id="tab-svm" class="algo-tab flex items-center gap-4 px-5 py-3.5 rounded-2xl border text-left transition-all cursor-pointer">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="20" y2="4"/><circle cx="7" cy="9" r="2"/><rect x="15" y="13" width="4" height="4"/></svg>
+            <span class="text-lg font-bold truncate">Support Vector Machines</span>
+          </button>
+
+          <button onclick="selectAlgo('knn')" id="tab-knn" class="algo-tab flex items-center gap-4 px-5 py-3.5 rounded-2xl border text-left transition-all cursor-pointer">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="16" cy="9" r="1.5"/><circle cx="8" cy="14" r="1.5"/></svg>
+            <span class="text-lg font-bold truncate">K-Nearest Neighbors</span>
+          </button>
+        </div>
+
+        <!-- Right Column: Large Stage Card -->
+        <div class="lg:col-span-8 glass-card rounded-3xl p-7 flex flex-col justify-between">
+
+          <!-- 1. NAIVE BAYES -->
+          <div id="panel-nb" class="algo-panel slide-enter flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Naive Bayes</h2>
+                <span class="tech-tag px-4 py-1.5 rounded-full bg-sky-400/15 border border-sky-400/35 text-sky-300">Probabilistic</span>
+              </div>
+              <p class="text-xl sm:text-2xl font-semibold text-slate-200">
+                Calcula la clase más probable usando el <span class="text-sky-400 font-mono">Bayes Theorem</span>.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-6 flex flex-col items-center justify-center gap-5 flex-1">
+              <div class="px-6 py-3 rounded-xl bg-sky-400/10 border border-sky-400/30 font-mono text-xl sm:text-2xl font-bold text-sky-300">
+                P(A|B) = [ P(B|A) &times; P(A) ] / P(B)
+              </div>
+              <svg viewBox="0 0 600 130" class="w-full max-w-2xl h-auto">
+                <rect x="10" y="25" width="160" height="80" rx="14" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+                <text x="90" y="60" text-anchor="middle" font-size="16" font-family="JetBrains Mono" font-weight="700" fill="#94A3B8">PRIOR</text>
+                <text x="90" y="84" text-anchor="middle" font-size="15" fill="#E2E8F0">P(A) Inicial</text>
+
+                <path d="M 178 65 L 222 65" stroke="#38BDF8" stroke-width="3" marker-end="url(#arr-sky)"/>
+
+                <rect x="230" y="25" width="140" height="80" rx="14" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="2"/>
+                <text x="300" y="60" text-anchor="middle" font-size="16" font-family="JetBrains Mono" font-weight="700" fill="#38BDF8">DATA</text>
+                <text x="300" y="84" text-anchor="middle" font-size="15" fill="#F8FAFC">Update</text>
+
+                <path d="M 378 65 L 422 65" stroke="#34D399" stroke-width="3" marker-end="url(#arr-em)"/>
+
+                <rect x="430" y="25" width="160" height="80" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34D399" stroke-width="2"/>
+                <text x="510" y="60" text-anchor="middle" font-size="16" font-family="JetBrains Mono" font-weight="700" fill="#34D399">POSTERIOR</text>
+                <text x="510" y="84" text-anchor="middle" font-size="15" fill="#F8FAFC">Prediction</text>
+
+                <defs>
+                  <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+                  </marker>
+                  <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 2. DECISION TREE -->
+          <div id="panel-dt" class="algo-panel hidden slide-enter flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Decision Tree</h2>
+                <span class="tech-tag px-4 py-1.5 rounded-full bg-violet-400/15 border border-violet-400/35 text-violet-300">Flowchart</span>
+              </div>
+              <p class="text-xl sm:text-2xl font-semibold text-slate-200">
+                Divide los datos en reglas tipo árbol (<span class="text-violet-400 font-mono">Root &rarr; Leaf</span>).
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-4 flex items-center justify-center flex-1">
+              <svg viewBox="0 0 560 250" class="w-full max-w-xl h-auto">
+                <!-- Root -->
+                <rect x="205" y="10" width="150" height="42" rx="12" fill="#1E293B" stroke="#A78BFA" stroke-width="2.5"/>
+                <text x="280" y="37" text-anchor="middle" font-size="17" font-family="JetBrains Mono" font-weight="700" fill="#FFFFFF">Outlook</text>
+
+                <!-- Sunny Branch -->
+                <g class="dt-branch" onclick="setTreeBranch(this)">
+                  <path class="dt-line" d="M 225 52 L 105 110" stroke="#475569" stroke-width="2.5" fill="none"/>
+                  <rect x="120" y="68" width="76" height="26" rx="13" fill="#0F172A" stroke="#475569"/>
+                  <text x="158" y="86" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="#CBD5E1">Sunny</text>
+                  <path class="dt-line" d="M 105 110 L 105 185" stroke="#475569" stroke-width="2.5" fill="none"/>
+                  <rect class="dt-node" x="55" y="185" width="100" height="44" rx="22" fill="rgba(244,63,94,0.18)" stroke="#F43F5E" stroke-width="2"/>
+                  <text x="105" y="213" text-anchor="middle" font-size="18" font-weight="800" fill="#FDA4AF">No</text>
+                </g>
+
+                <!-- Overcast Branch -->
+                <g class="dt-branch active-branch" onclick="setTreeBranch(this)">
+                  <path class="dt-line" d="M 280 52 L 280 185" stroke="#475569" stroke-width="2.5" fill="none"/>
+                  <rect x="230" y="102" width="100" height="28" rx="14" fill="#0F172A" stroke="#38BDF8"/>
+                  <text x="280" y="121" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="#38BDF8">Overcast</text>
+                  <rect class="dt-node" x="230" y="185" width="100" height="44" rx="22" fill="rgba(52,211,153,0.22)" stroke="#34D399" stroke-width="2"/>
+                  <text x="280" y="213" text-anchor="middle" font-size="18" font-weight="800" fill="#6EE7B7">Yes</text>
+                </g>
+
+                <!-- Rain Branch -->
+                <g class="dt-branch" onclick="setTreeBranch(this)">
+                  <path class="dt-line" d="M 335 52 L 455 110" stroke="#475569" stroke-width="2.5" fill="none"/>
+                  <rect x="368" y="68" width="72" height="26" rx="13" fill="#0F172A" stroke="#475569"/>
+                  <text x="404" y="86" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="#CBD5E1">Rain</text>
+                  <path class="dt-line" d="M 455 110 L 455 185" stroke="#475569" stroke-width="2.5" fill="none"/>
+                  <rect class="dt-node" x="405" y="185" width="100" height="44" rx="22" fill="rgba(52,211,153,0.18)" stroke="#34D399" stroke-width="2"/>
+                  <text x="455" y="213" text-anchor="middle" font-size="18" font-weight="800" fill="#6EE7B7">Yes</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3. RANDOM FOREST -->
+          <div id="panel-rf" class="algo-panel hidden slide-enter flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Random Forest</h2>
+                <span class="tech-tag px-4 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-300">Ensemble / Voting</span>
+              </div>
+              <p class="text-xl sm:text-2xl font-semibold text-slate-200">
+                Varios árboles votan juntos para evitar el <span class="text-emerald-400 font-mono">Overfitting</span>.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-5 flex items-center justify-center flex-1">
+              <svg viewBox="0 0 560 230" class="w-full max-w-xl h-auto">
+                <!-- Tree 1 -->
+                <rect x="25" y="12" width="140" height="100" rx="14" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+                <path d="M 95 28 L 72 64 L 118 64 Z" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
+                <rect x="55" y="76" width="80" height="24" rx="12" fill="#0284C7"/>
+                <text x="95" y="93" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="#FFF">BLUE</text>
+
+                <!-- Tree 2 -->
+                <rect x="210" y="12" width="140" height="100" rx="14" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+                <path d="M 280 28 L 257 64 L 303 64 Z" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
+                <rect x="240" y="76" width="80" height="24" rx="12" fill="#0284C7"/>
+                <text x="280" y="93" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="#FFF">BLUE</text>
+
+                <!-- Tree 3 -->
+                <rect x="395" y="12" width="140" height="100" rx="14" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+                <path d="M 465 28 L 442 64 L 488 64 Z" fill="rgba(244,63,94,0.22)" stroke="#F43F5E" stroke-width="2"/>
+                <rect x="425" y="76" width="80" height="24" rx="12" fill="#E11D48"/>
+                <text x="465" y="93" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="#FFF">RED</text>
+
+                <!-- Arrows to Majority Vote -->
+                <path d="M 95 112 L 280 158 M 280 112 L 280 158 M 465 112 L 280 158" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/>
+
+                <!-- Final Result -->
+                <rect x="135" y="158" width="290" height="60" rx="16" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="2.5"/>
+                <text x="280" y="195" text-anchor="middle" font-size="20" font-family="JetBrains Mono" font-weight="800" fill="#38BDF8">FINAL: BLUE (2/3)</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 4. LOGISTIC REGRESSION -->
+          <div id="panel-lr" class="algo-panel hidden slide-enter flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Logistic Regression</h2>
+                <span class="tech-tag px-4 py-1.5 rounded-full bg-violet-400/15 border border-violet-400/35 text-violet-300">Binary Outcome</span>
+              </div>
+              <p class="text-xl sm:text-2xl font-semibold text-slate-200">
+                Predice un resultado binario (<span class="text-violet-400 font-mono">0 = No / 1 = Yes</span>) con curva S.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-5 flex items-center justify-center flex-1">
+              <svg viewBox="0 0 500 230" class="w-full max-w-lg h-auto">
+                <line x1="80" y1="185" x2="465" y2="185" stroke="#475569" stroke-width="2"/>
+                <line x1="80" y1="185" x2="80" y2="20" stroke="#475569" stroke-width="2"/>
+
+                <line x1="80" y1="108" x2="465" y2="108" stroke="#A78BFA" stroke-width="1.8" stroke-dasharray="6 4"/>
+                <text x="460" y="98" text-anchor="end" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="#C4B5FD">Threshold 0.5</text>
+
+                <text x="68" y="38" text-anchor="end" font-size="15" font-family="JetBrains Mono" font-weight="700" fill="#34D399">1 (Yes)</text>
+                <text x="68" y="190" text-anchor="end" font-size="15" font-family="JetBrains Mono" font-weight="700" fill="#F43F5E">0 (No)</text>
+                <text x="272" y="218" text-anchor="middle" font-size="15" font-family="JetBrains Mono" font-weight="700" fill="#94A3B8">CGPA (Admission)</text>
+
+                <path d="M 95 180 C 215 180, 238 178, 272 108 C 306 38, 328 36, 450 36" fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round"/>
+
+                <circle cx="150" cy="179" r="6" fill="#F43F5E"/>
+                <circle cx="190" cy="178" r="6" fill="#F43F5E"/>
+                <circle cx="355" cy="38" r="6" fill="#34D399"/>
+                <circle cx="405" cy="36" r="6" fill="#34D399"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 5. SUPPORT VECTOR MACHINES (SVM) -->
+          <div id="panel-svm" class="algo-panel hidden slide-enter flex-1 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Support Vector Machines</h2>
+                <span class="tech-tag px-4 py-1.5 rounded-full bg-sky-400/15 border border-sky-400/35 text-sky-300">Maximum Margin</span>
+              </div>
+              <p class="text-xl sm:text-2xl font-semibold text-slate-200">
+                Separa clases trazando un <span class="text-sky-400 font-mono">Hyperplane</span> con margen máximo.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-5 flex items-center justify-center flex-1">
+              <svg viewBox="0 0 500 230" class="w-full max-w-lg h-auto">
+                <!-- Class 1: Cyan Squares -->
+                <rect x="70" y="38" width="18" height="18" rx="4" fill="#38BDF8"/>
+                <rect x="115" y="28" width="18" height="18" rx="4" fill="#38BDF8"/>
+                <rect x="82" y="110" width="18" height="18" rx="4" fill="#38BDF8"/>
+                <!-- Support Vector 1 -->
+                <rect x="152" y="142" width="18" height="18" rx="4" fill="#38BDF8"/>
+                <circle cx="161" cy="151" r="18" fill="none" stroke="#34D399" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+                <!-- Class 2: Violet Triangles -->
+                <polygon points="320,32 308,52 332,52" fill="#A78BFA"/>
+                <polygon points="365,92 353,112 377,112" fill="#A78BFA"/>
+                <polygon points="335,165 323,185 347,185" fill="#A78BFA"/>
+                <!-- Support Vector 2 -->
+                <polygon points="262,108 250,128 274,128" fill="#A78BFA"/>
+                <circle cx="262" cy="121" r="18" fill="none" stroke="#34D399" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+                <!-- Margin Boundaries -->
+                <line x1="196" y1="16" x2="162" y2="214" stroke="#64748B" stroke-width="2" stroke-dasharray="5 5"/>
+                <line x1="270" y1="16" x2="236" y2="214" stroke="#64748B" stroke-width="2" stroke-dasharray="5 5"/>
+
+                <!-- Glowing Hyperplane -->
+                <line x1="233" y1="16" x2="199" y2="214" stroke="#38BDF8" stroke-width="4"/>
+
+                <text x="242" y="36" font-size="14" font-family="JetBrains Mono" font-weight="700" fill="#38BDF8">Hyperplane</text>
+                <text x="365" y="152" font-size="14" font-family="JetBrains Mono" font-weight="700" fill="#34D399">Support Vectors</text>
+                <line x1="282" y1="126" x2="360" y2="146" stroke="#34D399" stroke-width="1.5" stroke-dasharray="3 3"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 6. K-NEAREST NEIGHBORS (KNN) -->
+          <div id="panel-knn" class="algo-panel hidden slide-enter flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">K-Nearest Neighbors</h2>
+                <span class="tech-tag px-4 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-300">Distance-Based</span>
+              </div>
+              <p class="text-xl sm:text-2xl font-semibold text-slate-200">
+                Clasifica según la clase de sus <span class="text-emerald-400 font-mono">K</span> vecinos más cercanos.
+              </p>
+            </div>
+
+            <!-- Interactive Controls + Live Badge -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button onclick="setKNN(3)" id="btn-k3" class="px-5 py-2 rounded-xl font-mono text-base font-bold transition-all cursor-pointer bg-emerald-400/20 text-emerald-300 border border-emerald-400/50">
+                  K = 3
+                </button>
+                <button onclick="setKNN(7)" id="btn-k7" class="px-5 py-2 rounded-xl font-mono text-base font-bold transition-all cursor-pointer bg-slate-900 text-slate-400 border border-white/10 hover:text-white">
+                  K = 7
+                </button>
+              </div>
+              <div id="knn-badge" class="px-4 py-2 rounded-xl bg-emerald-400/15 border border-emerald-400/40 font-mono text-base font-bold text-emerald-300">
+                Predicted: Class B (2 vs 1)
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-3 flex items-center justify-center flex-1">
+              <svg viewBox="0 0 500 205" class="w-full max-w-lg h-auto">
+                <!-- Legend -->
+                <circle cx="388" cy="24" r="6" fill="#A78BFA"/>
+                <text x="402" y="29" font-size="14" font-family="JetBrains Mono" font-weight="700" fill="#C4B5FD">Class A</text>
+                <polygon points="388,42 381,55 395,55" fill="#34D399"/>
+                <text x="402" y="54" font-size="14" font-family="JetBrains Mono" font-weight="700" fill="#6EE7B7">Class B</text>
+
+                <!-- Dynamic Radius Circle -->
+                <circle id="knn-circle" cx="230" cy="105" r="48" fill="rgba(52,211,153,0.14)" stroke="#34D399" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+                <!-- Class A (Violet) -->
+                <circle cx="195" cy="94" r="7" fill="#A78BFA"/>
+                <circle cx="166" cy="64" r="7" fill="#A78BFA"/>
+                <circle cx="208" cy="45" r="7" fill="#A78BFA"/>
+                <circle cx="154" cy="120" r="7" fill="#A78BFA"/>
+                <circle cx="112" cy="62" r="7" fill="#A78BFA"/>
+
+                <!-- Class B (Emerald) -->
+                <polygon points="258,100 250,115 266,115" fill="#34D399"/>
+                <polygon points="226,134 218,149 234,149" fill="#34D399"/>
+                <polygon points="282,148 274,163 290,163" fill="#34D399"/>
+                <polygon points="334,104 326,119 342,119" fill="#34D399"/>
+
+                <!-- Query Point -->
+                <rect x="216" y="91" width="28" height="28" rx="7" fill="#38BDF8" stroke="#070B14" stroke-width="2.5"/>
+                <text x="230" y="111" text-anchor="middle" font-size="17" font-family="JetBrains Mono" font-weight="800" fill="#070B14">?</text>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SLIDE 3 — PART 03 · APLICACIONES & CONCLUSION                     -->
+    <!-- ================================================================= -->
+    <section id="slide-3" class="slide-view hidden slide-enter flex flex-col justify-between gap-6 h-full max-h-[820px]">
+      <!-- Header -->
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/30 text-emerald-400 font-mono text-base font-semibold tracking-wide">
+          PART 03 &middot; APLICACIONES
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Real-World Applications
+        </h1>
+      </div>
+
+      <!-- 2x2 Spacious Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 flex-1">
+        <!-- 1. Sentiment Analysis -->
+        <div class="glass-card rounded-3xl p-6 flex items-center gap-6">
+          <div class="w-20 h-20 rounded-2xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center shrink-0">
+            <svg class="w-11 h-11 text-sky-400" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 24A12 12 0 0 1 30 24"/>
+              <path d="M18 12A12 12 0 0 1 30 24" stroke="#34D399" stroke-width="3"/>
+              <line x1="18" y1="24" x2="25" y2="16" stroke="#F8FAFC" stroke-width="2.5"/>
+              <circle cx="18" cy="24" r="2.5" fill="#F8FAFC"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">Sentiment Analysis</h2>
+            <p class="text-xl text-slate-300 mt-1">Detecta opiniones en redes sociales.</p>
+          </div>
+        </div>
+
+        <!-- 2. Email Spam Filter -->
+        <div class="glass-card rounded-3xl p-6 flex items-center gap-6">
+          <div class="w-20 h-20 rounded-2xl bg-violet-400/10 border border-violet-400/25 flex items-center justify-center shrink-0">
+            <svg class="w-11 h-11 text-violet-400" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="9" width="26" height="18" rx="3"/>
+              <path d="M5 11l13 9 13-9"/>
+              <circle cx="28" cy="25" r="5" fill="#070B14" stroke="#F43F5E" stroke-width="2"/>
+              <path d="M26 23l4 4M30 23l-4 4" stroke="#F43F5E" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">Email Spam Filter</h2>
+            <p class="text-xl text-slate-300 mt-1">Bloquea correos no deseados y phishing.</p>
+          </div>
+        </div>
+
+        <!-- 3. Document Classification -->
+        <div class="glass-card rounded-3xl p-6 flex items-center gap-6">
+          <div class="w-20 h-20 rounded-2xl bg-emerald-400/10 border border-emerald-400/25 flex items-center justify-center shrink-0">
+            <svg class="w-11 h-11 text-emerald-400" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 10a3 3 0 0 1 3-3h6l3 3h9a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V10z"/>
+              <line x1="12" y1="18" x2="24" y2="18"/>
+              <line x1="12" y1="23" x2="20" y2="23"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">Document Classification</h2>
+            <p class="text-xl text-slate-300 mt-1">Ordena archivos completos por categoría.</p>
+          </div>
+        </div>
+
+        <!-- 4. Image Classification -->
+        <div class="glass-card rounded-3xl p-6 flex items-center gap-6">
+          <div class="w-20 h-20 rounded-2xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center shrink-0">
+            <svg class="w-11 h-11 text-sky-400" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="7" width="26" height="22" rx="3"/>
+              <circle cx="13" cy="14" r="2.5"/>
+              <path d="M5 24l7-6 5 4 6-7 8 9"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">Image Classification</h2>
+            <p class="text-xl text-slate-300 mt-1">Etiqueta fotos usando redes <span class="font-mono text-sky-300">CNN</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Full-Width Glowing Conclusion Bar -->
+      <div class="rounded-3xl p-6 bg-gradient-to-r from-sky-400/15 via-violet-400/15 to-emerald-400/15 border border-sky-400/35 shadow-[0_0_40px_-10px_rgba(56,189,248,0.3)] flex items-center gap-5">
+        <div class="w-14 h-14 rounded-2xl bg-sky-400/20 border border-sky-400/40 flex items-center justify-center shrink-0">
+          <svg class="w-8 h-8 text-sky-300" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="16" cy="16" r="11"/>
+            <circle cx="16" cy="16" r="6"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <p class="text-xl sm:text-2xl font-bold text-white leading-snug">
+          <span class="text-sky-400 font-mono">Key Takeaway:</span> Classification = <span class="text-emerald-300">Pattern Recognition</span> (agrupar datos en categorías predefinidas).
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SLIDE 4 — VIDEO · 1 MIN                                           -->
+    <!-- ================================================================= -->
+    <section id="slide-4" class="slide-view hidden slide-enter flex flex-col justify-between gap-5 h-full max-h-[820px]">
+      <!-- Header -->
+      <div class="space-y-2 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-400/10 border border-sky-400/30 text-sky-400 font-mono text-base font-semibold tracking-wide">
+          VIDEO &middot; 1 MIN
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Classification vs. Regression
+        </h1>
+      </div>
+
+      <!-- Centered 16:9 Cinema Container -->
+      <div class="w-full max-w-4xl mx-auto glass-card rounded-3xl p-4 space-y-4">
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/10">
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/1NBwM5tavTk?rel=0"
+            title="Classification Vs. Regression in one minute"
+            frameborder="0"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- Listening Keywords + Fallback Button -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 px-2 pt-1">
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <span class="tech-tag px-4 py-1.5 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-300">Labeled Data</span>
+            <span class="tech-tag px-4 py-1.5 rounded-full bg-violet-400/15 border border-violet-400/30 text-violet-300">Categories</span>
+            <span class="tech-tag px-4 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300">Prediction</span>
+          </div>
+
+          <a href="https://www.youtube.com/watch?v=1NBwM5tavTk" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-sky-400 hover:bg-sky-300 text-obsidian font-extrabold text-base transition-colors shrink-0">
+            <span>Abrir en YouTube</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================= -->
+  <!-- FLOATING BOTTOM PILL DOCK                                         -->
+  <!-- ================================================================= -->
+  <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50">
+    <div class="flex items-center gap-3 px-4 py-2.5 rounded-full bg-slate-900/90 backdrop-blur-xl border border-white/15 shadow-2xl">
+      <!-- Prev -->
+      <button onclick="prevSlide()" id="btn-prev" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-base font-bold text-slate-200 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Prev
+      </button>
+
+      <!-- Indicator -->
+      <span id="slide-indicator" class="font-mono text-base font-bold text-sky-400 px-3 select-none">1 / 4</span>
+
+      <!-- Next -->
+      <button onclick="nextSlide()" id="btn-next" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-base font-bold bg-sky-400 text-obsidian hover:bg-sky-300 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer">
+        Next
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- Divider -->
+      <div class="w-px h-6 bg-white/15 mx-1"></div>
+
+      <!-- Fullscreen Toggle -->
+      <button onclick="toggleFullscreen()" id="btn-fullscreen" title="Pantalla completa" class="p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"/>
+          <polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/>
+          <line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- PRESENTATION LOGIC                                                -->
+  <!-- ================================================================= -->
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 4;
+
+    function showSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+      currentSlide = n;
+
+      document.querySelectorAll('.slide-view').forEach((el, idx) => {
+        el.classList.toggle('hidden', idx + 1 !== currentSlide);
+      });
+
+      document.getElementById('progress-bar').style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById('slide-indicator').textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById('btn-prev').disabled = currentSlide === 1;
+      document.getElementById('btn-next').disabled = currentSlide === totalSlides;
+    }
+
+    function nextSlide() { if (currentSlide < totalSlides) showSlide(currentSlide + 1); }
+    function prevSlide() { if (currentSlide > 1) showSlide(currentSlide - 1); }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Keyboard Navigation (Arrows & Spacebar)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    // Slide 2: Algorithm Spotlight Tabs
+    function selectAlgo(id) {
+      document.querySelectorAll('.algo-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${id}`).classList.remove('hidden');
+
+      document.querySelectorAll('.algo-tab').forEach(tab => {
+        tab.className = 'algo-tab flex items-center gap-4 px-5 py-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-slate-900/60 border-white/10 text-slate-400 hover:text-white hover:border-white/25';
+      });
+
+      const active = document.getElementById(`tab-${id}`);
+      active.className = 'algo-tab flex items-center gap-4 px-5 py-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-sky-400/15 border-sky-400/50 text-white shadow-[0_0_25px_-8px_rgba(56,189,248,0.45)]';
+    }
+
+    // Slide 2: Decision Tree Branch Highlight
+    function setTreeBranch(el) {
+      document.querySelectorAll('.dt-branch').forEach(b => b.classList.remove('active-branch'));
+      el.classList.add('active-branch');
+    }
+
+    // Slide 2: Interactive KNN Toggle
+    function setKNN(k) {
+      const btn3 = document.getElementById('btn-k3');
+      const btn7 = document.getElementById('btn-k7');
+      const circle = document.getElementById('knn-circle');
+      const badge = document.getElementById('knn-badge');
+
+      if (k === 3) {
+        btn3.className = 'px-5 py-2 rounded-xl font-mono text-base font-bold transition-all cursor-pointer bg-emerald-400/20 text-emerald-300 border border-emerald-400/50';
+        btn7.className = 'px-5 py-2 rounded-xl font-mono text-base font-bold transition-all cursor-pointer bg-slate-900 text-slate-400 border border-white/10 hover:text-white';
+        circle.setAttribute('r', '48');
+        circle.setAttribute('stroke', '#34D399');
+        circle.setAttribute('fill', 'rgba(52,211,153,0.14)');
+        badge.className = 'px-4 py-2 rounded-xl bg-emerald-400/15 border border-emerald-400/40 font-mono text-base font-bold text-emerald-300';
+        badge.textContent = 'Predicted: Class B (2 vs 1)';
+      } else {
+        btn7.className = 'px-5 py-2 rounded-xl font-mono text-base font-bold transition-all cursor-pointer bg-violet-400/20 text-violet-300 border border-violet-400/50';
+        btn3.className = 'px-5 py-2 rounded-xl font-mono text-base font-bold transition-all cursor-pointer bg-slate-900 text-slate-400 border border-white/10 hover:text-white';
+        circle.setAttribute('r', '88');
+        circle.setAttribute('stroke', '#A78BFA');
+        circle.setAttribute('fill', 'rgba(167,139,250,0.14)');
+        badge.className = 'px-4 py-2 rounded-xl bg-violet-400/15 border border-violet-400/40 font-mono text-base font-bold text-violet-300';
+        badge.textContent = 'Predicted: Class A (4 vs 3)';
+      }
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      showSlide(1);
+      selectAlgo('nb');
+    });
+  </script>
+</body>
+</html>
